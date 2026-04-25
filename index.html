@@ -1,35 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<style>
-  /* Este CSS afecta el SharePoint padre via postMessage */
-  body { margin: 0; background: transparent; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prácticas Casa Iberia</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a3a5c, #2d5a8e);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; }
+    p { opacity: 0.85; font-size: 1.1rem; }
+    .badge {
+      background: #e8361a;
+      border-radius: 20px;
+      padding: 6px 16px;
+      display: inline-block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
-<script>
-  // Inyecta estilos en la página padre de SharePoint
-  const css = `
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-    
-    [data-automation-id="pageContent"] {
-      background: #f4f6f9 !important;
-      font-family: 'Inter', sans-serif !important;
-    }
-    [data-automation-id="SiteHeader"] {
-      background: linear-gradient(135deg, #1a3a5c, #2d5a8e) !important;
-    }
-  `;
-  
-  const style = document.createElement('style');
-  style.textContent = css;
-  
-  // Intenta inyectar en el padre
-  try {
-    window.parent.document.head.appendChild(style);
-  } catch(e) {
-    console.log('Cross-origin bloqueado');
-  }
-</script>
+  <div class="card">
+    <h1>🏠 Casa Iberia</h1>
+    <p>Prácticas Profesionales — Tu misión empieza aquí</p>
+    <div class="badge">¡Bienvenid@s al equipo!</div>
+  </div>
 </body>
 </html>
