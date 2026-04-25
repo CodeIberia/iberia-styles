@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* Este CSS afecta el SharePoint padre via postMessage */
+  body { margin: 0; background: transparent; }
+</style>
+</head>
+<body>
+<script>
+  // Inyecta estilos en la página padre de SharePoint
+  const css = `
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    
+    [data-automation-id="pageContent"] {
+      background: #f4f6f9 !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    [data-automation-id="SiteHeader"] {
+      background: linear-gradient(135deg, #1a3a5c, #2d5a8e) !important;
+    }
+  `;
+  
+  const style = document.createElement('style');
+  style.textContent = css;
+  
+  // Intenta inyectar en el padre
+  try {
+    window.parent.document.head.appendChild(style);
+  } catch(e) {
+    console.log('Cross-origin bloqueado');
+  }
+</script>
+</body>
+</html>
